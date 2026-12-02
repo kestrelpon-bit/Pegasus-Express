@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#061426"><title>Pegasus Express Calculator V1.6.7</title>
+<meta name="theme-color" content="#061426"><title>Pegasus Express Calculator V1.6.14</title>
 <style>
 :root{color-scheme:dark;--bg:#030B16;--panel:#0B1929;--row:#102238;--line:#1D344B;--txt:#F4F7FC;--muted:#9AADC2;--green:#63D69A;--red:#F07178;--zulu:#E8B34B}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -110,6 +110,15 @@ button.danger{color:var(--red)}button:disabled{opacity:.35}
 
 .bingo-switch-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:9px 11px;background:#14263A;border:1px solid #31516D;border-radius:10px}
 .bingo-switch-group{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+/* V1.6.11 — prevent AR / ETOPS controls from colliding on narrow mobile screens */
+@media(max-width:480px){
+ #bingoModeControls{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:10px 12px}
+ #bingoModeControls .bingo-switch-group{display:flex;width:100%;min-width:0;justify-content:space-between;gap:10px;box-sizing:border-box}
+ #bingoModeControls .bingo-switch-group label{flex:1 1 auto;min-width:0}
+ #bingoModeControls .bingo-switch{flex:0 0 38px}
+ #bingoModeControls .bingo-switch-status{flex:0 0 34px;text-align:right}
+}
+
 .bingo-switch-group label{margin:0;color:var(--txt);font-weight:800;letter-spacing:.06em}
 .bingo-switch{appearance:none;-webkit-appearance:none;width:38px;height:22px;flex:0 0 38px;padding:0;margin:0;border:1px solid #55718C;border-radius:99px;background:#26384B;position:relative;cursor:pointer;transition:background .15s,border-color .15s}
 .bingo-switch:before{content:"";position:absolute;width:16px;height:16px;left:2px;top:2px;border-radius:50%;background:#DCE6F0;transition:transform .15s}
@@ -245,6 +254,7 @@ body.crew-active main{
 
 /* Crew Text */
 .crew-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.crew-time-entry{display:block;min-width:0}.crew-time-entry input{width:100%;min-width:0;text-transform:uppercase}
 .crew-grid .wide{grid-column:1/-1}
 .crew-stop-row,.crew-duty-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:7px;align-items:center;margin:7px 0}
 .crew-duty-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}
@@ -1761,7 +1771,7 @@ textarea,
 </details>
 
 <div class="manual-update-wrap">
- <span class="app-version">PEGASUS EXPRESS • v1.6.0</span>
+ <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
  <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
  <span class="manual-update-status" role="status" aria-live="polite"></span>
 </div>
@@ -1772,7 +1782,7 @@ textarea,
  <div class="muted" style="margin:-5px 0 12px">Enter fuel values in klbs and average fuel burn in klbs/hr. Enter times as four digits in Zulu (HHMM), for example 1430.</div>
  <div class="grid">
   <div><label for="fragFob">FUEL ON BOARD (K LBS)</label><input id="fragFob" type="number" min="0" step="0.1" inputmode="decimal" value="69.0"></div>
-  <div><label for="fragRemaining">FRAG / OFFLOAD (K LBS)</label><input id="fragRemaining" type="number" min="0" step="0.1" inputmode="decimal" value="6.9"></div>
+  <div><label for="fragRemaining">FRAG / OFFLOAD (K LBS)</label><input id="fragRemaining" type="number" min="0" step="0.1" inputmode="decimal" value="0"></div>
   <div><label for="fragNow">TIME NOW (HHMM Z)</label><div class="row"><input id="fragNow" type="text" inputmode="numeric" maxlength="4" placeholder="HHMM"><button id="fragNowRefresh" class="fit" type="button">Now</button></div></div>
   <div><label for="fragOffTrack">TIME OFF TRACK (HHMM Z)</label><input id="fragOffTrack" type="text" inputmode="numeric" maxlength="4" placeholder="HHMM"></div>
   <div><label for="fragBurn">AVERAGE FUEL BURN (K LBS/HR)</label><input id="fragBurn" type="number" min="0" step="0.1" inputmode="decimal" value="12.0"></div>
@@ -1798,7 +1808,7 @@ textarea,
  </details>
 
 <div class="manual-update-wrap">
- <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+ <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
  <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
  <span class="manual-update-status" role="status" aria-live="polite"></span>
 </div>
@@ -1877,7 +1887,7 @@ textarea,
  </div>
 
 <div class="manual-update-wrap">
- <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+ <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
  <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
  <span class="manual-update-status" role="status" aria-live="polite"></span>
 </div>
@@ -1892,8 +1902,13 @@ textarea,
   <div><label for="fuelEstOffload">PLANNED OFFLOAD (K LBS)</label><input id="fuelEstOffload" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0.0"></div>
   <div><label for="fuelEstLanding">DESIRED LANDING FUEL (K LBS)</label><input id="fuelEstLanding" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0.0"></div>
   <div><label for="fuelEstAdditional">ADDITIONAL FUEL (K LBS)</label><input id="fuelEstAdditional" type="number" min="0" step="0.1" inputmode="decimal" value="0.0"></div>
+  <div><label for="fuelEstZfw">ZERO FUEL WEIGHT — ZFW (K LBS)</label><input id="fuelEstZfw" type="number" min="0" step="0.1" inputmode="decimal" value="208.0"></div>
  </div>
- <div class="fuel-est-result"><div class="muted">REQUIRED FUEL LOAD (K LBS)</div><div id="fuelEstResult" class="timebig">—</div><div id="fuelEstStatus" class="muted" style="margin-top:5px">Enter flight time to calculate.</div></div>
+ <div class="fuel-est-result" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center">
+  <div><div class="muted">REQUIRED FUEL LOAD (K LBS)</div><div id="fuelEstResult" class="timebig">—</div></div>
+  <div><div class="muted">EST GROSS WEIGHT (K LBS)</div><div id="fuelEstGrossWeight" class="timebig">—</div></div>
+  <div id="fuelEstStatus" class="muted" style="grid-column:1/-1;margin-top:2px">Enter flight time to calculate.</div>
+ </div>
  <style>
   /* V1.6.2 — Blue Chart E fuel loading; tank text remains above fill */
   #fuelSection .chart-e-synoptic{margin:14px 0 0;padding:14px;background:#102338;border:1px solid rgba(125,155,185,.22);border-radius:14px;color:#eef4fb}
@@ -1961,7 +1976,7 @@ textarea,
  <p class="note" style="margin-top:12px">Planning aid only. Verify fuel planning assumptions, limitations, and required reserves against current approved guidance and aircraft-specific procedures.</p>
 
 <div class="manual-update-wrap">
- <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+ <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
  <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
  <span class="manual-update-status" role="status" aria-live="polite"></span>
 </div>
@@ -2170,7 +2185,7 @@ textarea,
  <p>Training / layout mockup only. Verify applicability, terminology, and correction requirements against current approved publications and unit procedures before operational use.</p>
 </section>
 <div class="manual-update-wrap">
- <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+ <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
  <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
  <span class="manual-update-status" role="status" aria-live="polite"></span>
 </div>
@@ -2183,7 +2198,7 @@ textarea,
   <button type="button" id="trackerResetBtn" class="danger">Reset Data</button>
  </div>
  <div class="tracker-config">
-  <div><label for="trackerArCount">NUMBER OF ARs</label><input id="trackerArCount" type="number" min="0" max="12" step="1" value="1"></div>
+  <div><label for="trackerArCount">NUMBER OF ARs</label><input id="trackerArCount" type="number" min="0" max="25" step="1" value="1"></div>
   <div><label for="trackerRcvrCount">NUMBER OF RECEIVERS</label><input id="trackerRcvrCount" type="number" min="0" max="24" step="1" value="1"></div>
  </div>
  <div class="tracker-section-title">AR FUEL SUMMARY</div>
@@ -2198,7 +2213,7 @@ textarea,
  <div class="tracker-note"><strong>INPUT GUIDE</strong><br>Blue-highlighted cells are editable inputs. Actual offload is calculated from receiver entries. Balance equals fragged offload minus actual offload. Data is saved locally on this device for offline use.</div>
 
 <div class="manual-update-wrap">
- <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+ <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
  <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
  <span class="manual-update-status" role="status" aria-live="polite"></span>
 </div>
@@ -2222,9 +2237,10 @@ textarea,
    <div><label for="crewDep">DEPARTURE</label><input id="crewDep" placeholder="KSUU"></div>
    <div><label for="crewDes">DESTINATION</label><input id="crewDes" placeholder="PHNL"></div>
    <div class="wide" style="grid-column:1/-1"><button type="button" class="fit" id="crewAddStop">+ Add Stop</button><div id="crewStops"></div></div>
-   <div><label for="crewTakeoff">TO (LOCAL / ZULU)</label><input id="crewTakeoff" placeholder="0000L / 0000Z" inputmode="numeric" maxlength="14"></div>
-   <div><label for="crewLanding">LDG (LOCAL / ZULU)</label><input id="crewLanding" placeholder="0655L / 0655Z" inputmode="numeric" maxlength="14"></div>
-   <div><label for="crewDuration">DURATION (AUTO)</label><input id="crewDuration" placeholder="6.9" readonly></div>
+   <div><label for="crewTakeoff">TAKEOFF TIME (HHMMZ / HHMML)</label><div class="crew-time-entry"><input id="crewTakeoff" placeholder="0000Z / 1000L" inputmode="text" maxlength="13" autocapitalize="characters" spellcheck="false"></div></div>
+   <div><label for="crewLanding">LANDING TIME (HHMMZ / HHMML)</label><div class="crew-time-entry"><input id="crewLanding" placeholder="0655Z / 1655L" inputmode="text" maxlength="13" autocapitalize="characters" spellcheck="false"></div></div>
+   <div><label for="crewDuration">DURATION (HOURS — AUTO / MANUAL)</label><input id="crewDuration" placeholder="6.9" inputmode="decimal"></div>
+   <div class="wide muted" style="grid-column:1/-1;margin-top:-4px">Type 8 digits: first four are Zulu, next four are Local (e.g. 14001500 displays as 1400Z / 1500L). Duration is calculated from the Zulu time. Clear the duration field to resume automatic calculation.</div>
    <div><label for="crewToFuel">TO FUEL (K LBS)</label><input id="crewToFuel" placeholder="105K"></div>
    <div class="wide" style="grid-column:1/-1;display:flex;justify-content:flex-end"><button type="button" class="danger fit" id="crewClearMission">Clear Mission Details</button></div>
   </div>
@@ -2271,7 +2287,7 @@ textarea,
  </details>
 
 <div class="manual-update-wrap">
- <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+ <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
  <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
  <span class="manual-update-status" role="status" aria-live="polite"></span>
 </div>
@@ -2314,7 +2330,7 @@ textarea,
   </details>
  </div>
  <div class="manual-update-wrap timecalc-footer">
-  <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+  <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
   <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
   <span class="manual-update-status" role="status" aria-live="polite"></span>
  </div>
@@ -2431,7 +2447,7 @@ textarea,
   <div style="margin-top:8px"><strong>Calculator note:</strong> This tool calculates the minimum PMCR described in paragraph 3.1.10.1. The SQ/CC determines sufficient recovery time. For ARC aircrew, applicability depends on pay status or orders. Confirm the current publication, applicable guidance, and any operational exceptions before use.</div>
  </div>
  <div class="manual-update-wrap">
-  <span class="app-version">PEGASUS EXPRESS • v1.6.7</span>
+  <span class="app-version">PEGASUS EXPRESS • v1.6.14</span>
   <button type="button" class="manual-update-button">CHECK FOR UPDATES</button>
   <span class="manual-update-status" role="status" aria-live="polite"></span>
  </div>
@@ -3545,7 +3561,7 @@ function trackerLoad(){
  try{
   const saved=JSON.parse(localStorage.getItem(trackerStorageKey)||"null");
   if(!saved)return trackerDefaultState();
-  const ar=Math.max(0,Math.min(12,Number.isFinite(Number(saved.arCount))?Number(saved.arCount):1));
+  const ar=Math.max(0,Math.min(25,Number.isFinite(Number(saved.arCount))?Number(saved.arCount):1));
   const rc=Math.max(0,Math.min(24,Number.isFinite(Number(saved.rcvrCount))?Number(saved.rcvrCount):1));
   const base=trackerDefaultState(ar,rc);
   base.arNames=base.arNames.map((v,i)=>saved.arNames?.[i]??v);
@@ -3630,7 +3646,7 @@ function trackerRefreshTotals(){
 }
 function escapeTrackerHtml(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function trackerResize(){
- const ar=Math.max(0,Math.min(12,$("trackerArCount").value===""?0:Number($("trackerArCount").value)||0));
+ const ar=Math.max(0,Math.min(25,$("trackerArCount").value===""?0:Number($("trackerArCount").value)||0));
  const rc=Math.max(0,Math.min(24,$("trackerRcvrCount").value===""?0:Number($("trackerRcvrCount").value)||0));
  const next=trackerDefaultState(ar,rc);
  next.arNames=next.arNames.map((v,i)=>trackerState.arNames[i]??v);
@@ -3835,6 +3851,8 @@ function timeCalcInput(key){
   if(st.waiting){st.entry="00:00";st.waiting=false;st.entryMode="sequence";st.typedDigits="";st.segmentDigits="";st.activeSegment="hours";}
   else if(st.entryMode==="sequence"){
    st.typedDigits=st.typedDigits.slice(0,-1);const padded=st.typedDigits.padStart(4,"0");st.entry=padded.slice(0,2)+":"+padded.slice(2);
+  }else if(!st.segmentDigits.length){
+   st.entryMode="sequence";st.typedDigits=st.entry.replace(":","").slice(0,4);st.typedDigits=st.typedDigits.slice(0,-1);const padded=st.typedDigits.padStart(4,"0");st.entry=padded.slice(0,2)+":"+padded.slice(2);st.activeSegment="hours";
   }else{
    let [hh,mm]=st.entry.split(":");
    if(st.segmentDigits.length){st.segmentDigits=st.segmentDigits.slice(0,-1);const part=st.segmentDigits.padStart(2,"0");if(st.activeSegment==="hours")hh=part;else mm=part;}
@@ -3887,14 +3905,22 @@ function timeCalcInput(key){
  }
 }
 document.querySelectorAll("#timecalcSection [data-tkey]").forEach(btn=>btn.addEventListener("click",()=>timeCalcInput(btn.dataset.tkey)));
-document.addEventListener("keydown",event=>{if(document.body.classList.contains("timecalc-active")&&event.key==="Enter"){event.preventDefault();timeCalcInput("equals");}});
+document.addEventListener("keydown",event=>{
+ if(!document.body.classList.contains("timecalc-active"))return;
+ const target=event.target;
+ if(target&&(/INPUT|TEXTAREA|SELECT/.test(target.tagName)||target.isContentEditable))return;
+ if(event.key==="Enter"){event.preventDefault();timeCalcInput("equals");return;}
+ if(/^\d$/.test(event.key)){event.preventDefault();timeCalcInput(event.key);return;}
+ if(event.key==="Backspace"){event.preventDefault();timeCalcInput("back");return;}
+ if(event.key==="Escape"){event.preventDefault();timeCalcInput("clear");}
+});
 $("timeCalcClearMemory").addEventListener("click",()=>{timeCalcState.history=[];try{localStorage.removeItem(timeCalcHistoryKey);}catch(e){}timeCalcRenderMemory();});
 timeCalcLoadMemory();timeCalcDisplay();
 function parseFuelEstTime(value){const v=String(value||"").trim();if(!v)return null;const m=v.match(/^(\d{1,3})\+(\d{2})$/);if(!m)return null;const h=Number(m[1]),min=Number(m[2]);if(min>59)return null;return h+min/60;}
 function formatFuelEstTimeInput(input){let d=input.value.replace(/[^0-9]/g,"").slice(0,4);if(d.length>2)d=d.slice(0,-2)+"+"+d.slice(-2);input.value=d;}
 function calculateFuelEstimator(){
- const time=parseFuelEstTime($("fuelEstTime").value),flow=Number($("fuelEstFlow").value||0),offload=Number($("fuelEstOffload").value||0),landing=Number($("fuelEstLanding").value||0),additional=Number($("fuelEstAdditional").value||0);
- const result=$("fuelEstResult"),status=$("fuelEstStatus"),details=$("fuelEstDetails");
+ const time=parseFuelEstTime($("fuelEstTime").value),flow=Number($("fuelEstFlow").value||0),offload=Number($("fuelEstOffload").value||0),landing=Number($("fuelEstLanding").value||0),additional=Number($("fuelEstAdditional").value||0),zfw=Number($("fuelEstZfw").value||0);
+ const result=$("fuelEstResult"),gross=$("fuelEstGrossWeight"),status=$("fuelEstStatus"),details=$("fuelEstDetails");
  const renderChartE=(totalK)=>{
   const totalLb=Math.max(0,totalK*1000);
   const caps={main1:40200,main2:40200,center:79300,aft:36000,fwd:12000};
@@ -3921,20 +3947,21 @@ function calculateFuelEstimator(){
   if(rem>0.5){over.style.display="block";over.textContent=`${Math.round(rem).toLocaleString("en-US")} LB exceeds the displayed Chart E tank capacities. Verify against the complete approved loading data.`;}
   else{over.style.display="none";over.textContent="";}
  };
- if(time===null||!Number.isFinite(time)||time<0){result.textContent="—";status.textContent="Enter flight time as HH+MM.";details.textContent="Enter a valid flight time to see the calculation breakdown.";renderChartE(0);return;}
- if([flow,offload,landing,additional].some(v=>!Number.isFinite(v)||v<0)){result.textContent="—";status.textContent="Enter valid non-negative fuel values.";details.textContent="Check the fuel inputs.";renderChartE(0);return;}
- const burn=time*flow,total=burn+offload+landing+additional;
- result.textContent=total.toFixed(1);status.textContent="Calculated required fuel load";renderChartE(total);
+ if(time===null||!Number.isFinite(time)||time<0){result.textContent="—";gross.textContent="—";status.textContent="Enter flight time as HH+MM.";details.textContent="Enter a valid flight time to see the calculation breakdown.";renderChartE(0);return;}
+ if([flow,offload,landing,additional,zfw].some(v=>!Number.isFinite(v)||v<0)){result.textContent="—";gross.textContent="—";status.textContent="Enter valid non-negative fuel and ZFW values.";details.textContent="Check the fuel and ZFW inputs.";renderChartE(0);return;}
+ const burn=time*flow,total=burn+offload+landing+additional,grossWeight=zfw+total;
+ result.textContent=total.toFixed(1);gross.textContent=grossWeight.toFixed(1);status.textContent="Calculated required fuel load and estimated gross weight";renderChartE(total);
  const hhmm=$("fuelEstTime").value.trim();
  const timeParts=hhmm.split("+");
  const hourPart=Number(timeParts[0]),minutePart=Number(timeParts[1]);
  const calcBlock=(heading,equation,result)=>`<div class="frag-calc-block"><div class="frag-calc-formula">${heading}</div><div class="frag-calc-equation">${equation}</div><div class="frag-calc-result">${result}</div></div>`;
  details.innerHTML=
   calcBlock("2. Calculate Fuel Burn = Flight Time × Fuel Flow",`${time.toFixed(2)} HR × ${flow.toFixed(1)} K LBS/HR = ${burn.toFixed(1)} K LBS`,`${burn.toFixed(1)} K LBS`)+
-  calcBlock("3. Required Fuel Load = Fuel Burn + Planned Offload + Landing Fuel + Additional Fuel",`${burn.toFixed(1)} + ${offload.toFixed(1)} + ${landing.toFixed(1)} + ${additional.toFixed(1)} = ${total.toFixed(1)} K LBS`,`${total.toFixed(1)} K LBS`);
+  calcBlock("3. Required Fuel Load = Fuel Burn + Planned Offload + Landing Fuel + Additional Fuel",`${burn.toFixed(1)} + ${offload.toFixed(1)} + ${landing.toFixed(1)} + ${additional.toFixed(1)} = ${total.toFixed(1)} K LBS`,`${total.toFixed(1)} K LBS`)+
+  calcBlock("4. Estimated Gross Weight = ZFW + Estimated Fuel",`${zfw.toFixed(1)} + ${total.toFixed(1)} = ${grossWeight.toFixed(1)} K LBS`,`${grossWeight.toFixed(1)} K LBS`);
 }
 $("fuelEstTime").addEventListener("input",()=>{formatFuelEstTimeInput($("fuelEstTime"));calculateFuelEstimator()});
-["fuelEstFlow","fuelEstOffload","fuelEstLanding","fuelEstAdditional"].forEach(id=>$(id).addEventListener("input",calculateFuelEstimator));
+["fuelEstFlow","fuelEstOffload","fuelEstLanding","fuelEstAdditional","fuelEstZfw"].forEach(id=>$(id).addEventListener("input",calculateFuelEstimator));
 $("fragNow").value=zuluNowHHMM();
 setInterval(()=>{if(!fragNowManuallyEdited){$("fragNow").value=zuluNowHHMM();calculateFrag()}},30000);
 
@@ -4050,12 +4077,20 @@ document.addEventListener("wheel",event=>{
  $c("crewNotes").addEventListener("input",persistCrewNotes);
  // Mission details and import selections persist until the user explicitly clears them.
  const crewMissionStorageKey=storageKey+"_missionDetails_v1";
- const crewMissionFieldIds=["crewCallsign","crewAircraft","crewDep","crewDes","crewTakeoff","crewLanding","crewToFuel"];
+ let crewDurationManual=false;
+ const crewMissionFieldIds=["crewCallsign","crewAircraft","crewDep","crewDes","crewTakeoff","crewLanding","crewDuration","crewToFuel"];
  const crewMissionToggleIds=["crewIncludeSoe","crewIncludeBingo"];
  try{
   const savedMission=JSON.parse(localStorage.getItem(crewMissionStorageKey)||"null");
   if(savedMission){
    crewMissionFieldIds.forEach(id=>{if(typeof savedMission[id]==="string")$c(id).value=savedMission[id]});
+   // Migrate V1.6.10 selector-based entries into the typed suffix format.
+   [["crewTakeoff","crewTakeoffZone"],["crewLanding","crewLandingZone"]].forEach(([id,zoneId])=>{
+    const current=$c(id).value.trim().toUpperCase();
+    if(current && /^\d{8}$/.test(current))$c(id).value=`${current.slice(0,4)}Z / ${current.slice(4,8)}L`;
+    else if(current && !/[ZL]$/.test(current))$c(id).value=current+(savedMission[zoneId]==="L"?"L":"Z");
+   });
+   crewDurationManual=savedMission.crewDurationManual===true;
    crewMissionToggleIds.forEach(id=>{if(typeof savedMission[id]==="boolean")$c(id).checked=savedMission[id]});
   }
  }catch(_){}
@@ -4063,6 +4098,7 @@ document.addEventListener("wheel",event=>{
   try{
    const data={};
    crewMissionFieldIds.forEach(id=>data[id]=$c(id).value);
+   data.crewDurationManual=crewDurationManual;
    crewMissionToggleIds.forEach(id=>data[id]=$c(id).checked);
    localStorage.setItem(crewMissionStorageKey,JSON.stringify(data));
   }catch(_){}
@@ -4078,36 +4114,68 @@ document.addEventListener("wheel",event=>{
  host.querySelectorAll("[data-remove-duty]").forEach(btn=>btn.addEventListener("click",()=>{crewState[which].splice(Number(btn.dataset.removeDuty),1);save();renderDuties(which)}));}
  function renderStops(){const host=$c("crewStops");host.innerHTML=crewState.stops.map((st,i)=>`<div class="crew-stop-row" data-stop="${i}"><input data-stop-name value="${escCrew(st.name||"")}" placeholder="Stop / ICAO"><input data-stop-detail value="${escCrew(st.detail||"")}" placeholder="Details (optional)"><button type="button" class="danger fit" data-remove-stop="${i}">Remove</button></div>`).join("");host.querySelectorAll("[data-stop-name],[data-stop-detail]").forEach(el=>el.addEventListener("input",()=>{const st=crewState.stops[Number(el.closest("[data-stop]").dataset.stop)];st[el.hasAttribute("data-stop-name")?"name":"detail"]=el.value;save()}));host.querySelectorAll("[data-remove-stop]").forEach(b=>b.addEventListener("click",()=>{crewState.stops.splice(Number(b.dataset.removeStop),1);save();renderStops()}));}
  function val(id){return $c(id).value.trim()}
- function rawCrewDigits(id){return $c(id).value.replace(/\D/g,"").slice(0,8)}
+ function parseCrewClock(id){
+  const raw=$c(id).value.trim().toUpperCase();
+  // Preferred paired format: HHMMZ / HHMML. Duration uses the Zulu value.
+  let match=raw.match(/^(\d{4})(?:Z\s*\/\s*(\d{4})L|(\d{4}))$/);
+  if(match){
+   if(match[3])match[2]=match[3];
+   const zh=Number(match[1].slice(0,2)),zm=Number(match[1].slice(2,4));
+   const lh=Number(match[2].slice(0,2)),lm=Number(match[2].slice(2,4));
+   if(zh>23||zm>59||lh>23||lm>59)return null;
+   return {minutes:zh*60+zm,zone:"Z"};
+  }
+  // Backward compatibility for saved/legacy single-zone entries.
+  match=raw.match(/^(\d{4})([ZL])$/);
+  if(!match)return null;
+  const hh=Number(match[1].slice(0,2)),mm=Number(match[1].slice(2,4));
+  if(hh>23||mm>59)return null;
+  return {minutes:hh*60+mm,zone:match[2]};
+ }
+ function crewZuluMinutes(id){
+  const parsed=parseCrewClock(id);if(!parsed)return null;
+  return parsed.zone==="L"?parsed.minutes+new Date().getTimezoneOffset():parsed.minutes;
+ }
  function durationFromTimes(){
-  const pick=id=>{const d=rawCrewDigits(id);return d.length>=4?Number(d.slice(0,2))*60+Number(d.slice(2,4)):null};
-  const a=pick("crewTakeoff"),b=pick("crewLanding");if(a===null||b===null)return "";
-  let mins=b-a;if(mins<0)mins+=1440;
+  const a=crewZuluMinutes("crewTakeoff"),b=crewZuluMinutes("crewLanding");
+  if(a===null||b===null)return "";
+  let mins=(b-a)%1440;if(mins<0)mins+=1440;
   let hours=Math.floor(mins/60),rem=mins%60,decimal;
   if(rem===0)decimal=0;else if(rem<=2)decimal=0;else if(rem<=8)decimal=1;else if(rem<=14)decimal=2;else if(rem<=20)decimal=3;else if(rem<=26)decimal=4;else if(rem<=33)decimal=5;else if(rem<=39)decimal=6;else if(rem<=45)decimal=7;else if(rem<=51)decimal=8;else if(rem<=57)decimal=9;else{hours++;decimal=0;}
   return `${hours}.${decimal}`;
  }
- function formatCrewTime(el){
-  const before=el.value.slice(0,el.selectionStart||0);
-  const digitsBefore=(before.match(/\d/g)||[]).length;
-  const digits=el.value.replace(/\D/g,"").slice(0,8);
-  let formatted=digits;
-  if(digits.length>4)formatted=`${digits.slice(0,4)}L / ${digits.slice(4)}`;
-  else if(digits.length===4)formatted=`${digits}L / `;
-  if(digits.length===8)formatted=`${digits.slice(0,4)}L / ${digits.slice(4)}Z`;
-  el.value=formatted;
-  // Restore the caret by digit position so inserted separators never steal keystrokes.
-  let pos=0,count=0;
-  while(pos<formatted.length&&count<digitsBefore){if(/\d/.test(formatted[pos]))count++;pos++;}
-  if(digitsBefore>=4&&digits.length>=4)pos=Math.max(pos,formatted.indexOf("L / ")+4);
-  try{el.setSelectionRange(pos,pos)}catch(_){}
- }
- function updateDuration(){ $c("crewDuration").value=durationFromTimes(); }
+ function updateDuration(){if(!crewDurationManual)$c("crewDuration").value=durationFromTimes();}
  ["crewTakeoff","crewLanding"].forEach(id=>{
   const el=$c(id);
-  el.addEventListener("input",()=>{formatCrewTime(el);updateDuration()});
-  el.addEventListener("paste",()=>requestAnimationFrame(()=>{formatCrewTime(el);updateDuration()}));
+  const getDigits=()=>String(el.dataset.timeDigits??el.value).replace(/\D/g,"").slice(0,8);
+  const renderDigits=digits=>{
+   digits=String(digits||"").replace(/\D/g,"").slice(0,8);
+   el.dataset.timeDigits=digits;
+   if(digits.length<4)el.value=digits;
+   else if(digits.length===4)el.value=`${digits}Z`;
+   else el.value=`${digits.slice(0,4)}Z / ${digits.slice(4)}${digits.length===8?"L":""}`;
+   try{el.setSelectionRange(el.value.length,el.value.length)}catch(_){}
+   updateDuration();persistCrewMission();
+  };
+  // Treat the eight digits as the editable value; Z, L, slash and spaces are display-only.
+  el.addEventListener("keydown",e=>{
+   if(e.ctrlKey||e.metaKey||e.altKey)return;
+   if(/^\d$/.test(e.key)){e.preventDefault();renderDigits(getDigits()+e.key);return;}
+   if(e.key==="Backspace"){e.preventDefault();renderDigits(getDigits().slice(0,-1));return;}
+   if(e.key==="Delete"){e.preventDefault();renderDigits("");return;}
+  });
+  el.addEventListener("beforeinput",e=>{
+   if(e.inputType==="deleteContentBackward"){e.preventDefault();renderDigits(getDigits().slice(0,-1));}
+   else if(e.inputType==="deleteContentForward"){e.preventDefault();renderDigits("");}
+   else if(e.inputType==="insertText"&&e.data&&/^\d+$/.test(e.data)){e.preventDefault();renderDigits(getDigits()+e.data);}
+  });
+  el.addEventListener("paste",e=>{e.preventDefault();const pasted=(e.clipboardData||window.clipboardData).getData("text");renderDigits(pasted);});
+  // Restore previously saved paired values into the same digit-backed editing model.
+  renderDigits(getDigits());
+  el.addEventListener("change",()=>{updateDuration();persistCrewMission()});
  });
+ $c("crewDuration").addEventListener("input",()=>{crewDurationManual=$c("crewDuration").value.trim()!=="";persistCrewMission()});
+ $c("crewDuration").addEventListener("change",()=>{if(!$c("crewDuration").value.trim()){crewDurationManual=false;updateDuration()}persistCrewMission()});
  updateDuration();
  persistCrewMission();
  async function makeSoeImage(){
@@ -4258,7 +4326,7 @@ document.addEventListener("wheel",event=>{
  $c("crewOutput").addEventListener("input",()=>{latestCrewText=$c("crewOutput").innerText.replace(/\r/g,"");saveCrewText()});
  $c("crewClearText").onclick=()=>{latestCrewText="";$c("crewOutput").textContent="";saveCrewText();};
  async function generate(){
-  formatCrewTime($c("crewTakeoff"),true);formatCrewTime($c("crewLanding"),true);updateDuration();
+  updateDuration();
   const callsign=val("crewCallsign"),dep=val("crewDep"),des=val("crewDes");
   const stopEntries=crewState.stops.map(st=>({name:(st.name||"").trim(),detail:(st.detail||"").trim()})).filter(st=>st.name);
   const route=[dep,...stopEntries.map(st=>st.detail?`${st.name} (${st.detail})`:st.name),des].filter(Boolean);
@@ -4266,8 +4334,8 @@ document.addEventListener("wheel",event=>{
   if(callsign)lines.push(`CREW TEXT - ${callsign}`);
   const planLines=[];
   if(route.length)planLines.push(route.join(" - "));
-  if(val("crewTakeoff"))planLines.push(`TO: ${val("crewTakeoff")}`);
-  if(val("crewLanding"))planLines.push(`LAND: ${val("crewLanding")}${val("crewDuration")?` (${val("crewDuration")} hrs)`:""}`);
+  if(val("crewTakeoff"))planLines.push(`TO: ${val("crewTakeoff").toUpperCase()}`);
+  if(val("crewLanding"))planLines.push(`LAND: ${val("crewLanding").toUpperCase()}${val("crewDuration")?` (${val("crewDuration")} hrs)`:""}`);
   if(planLines.length)lines.push("","🗺️PLAN:",...planLines);
   const stepLines=crewState.base.filter(d=>d.name.trim()&&d.who.trim()).map(d=>`${d.name.trim()} - ${d.who.trim()}`);
   if(stepLines.length)lines.push("","👟STEP DUTIES:",...stepLines);
@@ -4291,6 +4359,7 @@ document.addEventListener("wheel",event=>{
 
  $c("crewClearMission").onclick=()=>{
   ["crewCallsign","crewAircraft","crewDep","crewDes","crewTakeoff","crewLanding","crewDuration","crewToFuel"].forEach(id=>$c(id).value="");
+  crewDurationManual=false;
   crewState.stops=[];save();renderStops();updateDuration();persistCrewMission();
  };
  const clearDutyAssignments=which=>{crewState[which].forEach(d=>d.who="");save();renderDuties(which)};

@@ -1,0 +1,12 @@
+PEGASUS EXPRESS CALCULATOR — CHANGELOG
+
+VERSION 1.6.14
+- Crew Text TO and LDG fields progressively format entered digits as HHMMZ / HHMML.
+- Formatting does not generate time digits that the user did not enter.
+- Backspace removes entered digits individually.
+- FRAG default is 0.
+- Time Calculator accepts compact four-digit time entry and formats it as HH:MM.
+
+PACKAGE NOTES
+- Added PWA manifest, service worker, and icon files required by references in index.html.
+- airports-timezones.json is an empty placeholder because the original database was not available in the supplied files.
