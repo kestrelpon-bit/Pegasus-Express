@@ -1,12 +1,17 @@
-PEGASUS EXPRESS CALCULATOR — CHANGELOG
+PEGASUS EXPRESS CALCULATOR - CHANGELOG
 
-VERSION 1.6.14
-- Crew Text TO and LDG fields progressively format entered digits as HHMMZ / HHMML.
-- Formatting does not generate time digits that the user did not enter.
-- Backspace removes entered digits individually.
-- FRAG default is 0.
-- Time Calculator accepts compact four-digit time entry and formats it as HH:MM.
+VERSION 1.6.20
+- Integrated Holdover Time directly into the Pegasus Express application DOM.
+- Removed the iframe-based Holdover integration.
+- Added Holdover Time to More > Flight navigation with a snowman icon.
+- Applied Pegasus Express navy/blue/gold styling to the Holdover interface.
+- Removed Peggy Pal branding and logo references from the Holdover feature.
+- Moved Calculate directly below the Holdover input cards.
+- Corrected Holdover tab placement within the host application's tab layout.
+- Verified Holdover rendering and core interactions in desktop and mobile Chromium tests.
 
 PACKAGE NOTES
-- Added PWA manifest, service worker, and icon files required by references in index.html.
-- airports-timezones.json is an empty placeholder because the original database was not available in the supplied files.
+- Updated index.html to the tested V1.6.20 application.
+- Updated service-worker cache version to v1.6.20.
+- Retained the known PWA manifest and icon assets from the previous GitHub package.
+- Retained airports-timezones.json as the empty placeholder supplied in the previous package.
